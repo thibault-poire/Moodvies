@@ -51,7 +51,7 @@ export default function Home() {
             <span className="rounded-full border border-white/15 px-4 py-2">Heure</span>
           </div>
           <Link
-            href="/meteo-saison"
+            href="/moment"
             className={cn(
               buttonVariants({ variant: "outline", size: "lg" }),
               "mt-10 h-12 rounded-full border-white/30 bg-white px-6 text-neutral-950 hover:bg-neutral-200 hover:text-neutral-950 focus-visible:ring-white",

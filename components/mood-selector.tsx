@@ -1,6 +1,7 @@
 "use client";
 
 import { Check } from "lucide-react";
+import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -17,14 +18,10 @@ const moods = [
 ];
 
 export function MoodSelector() {
+  const router = useRouter();
   const [selectedMoods, setSelectedMoods] = useState<string[]>([]);
-  const [isValidated, setIsValidated] = useState(false);
-  const selectedLabels = moods
-    .filter((mood) => selectedMoods.includes(mood.id))
-    .map((mood) => mood.label);
 
   function toggleMood(moodId: string) {
-    setIsValidated(false);
     setSelectedMoods((current) =>
       current.includes(moodId) ? current.filter((id) => id !== moodId) : [...current, moodId],
     );
@@ -32,9 +29,11 @@ export function MoodSelector() {
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (selectedMoods.length > 0) {
-      setIsValidated(true);
+    if (selectedMoods.length === 0) {
+      return;
     }
+    const params = new URLSearchParams({ moods: selectedMoods.join(",") });
+    router.push(`/mood?${params.toString()}`);
   }
 
   return (
@@ -79,11 +78,9 @@ export function MoodSelector() {
           Valider
         </Button>
         <p aria-live="polite" className="text-sm text-neutral-500 dark:text-neutral-400">
-          {isValidated
-            ? `Sélection validée : ${selectedLabels.join(", ")}.`
-            : selectedMoods.length === 0
-              ? "Choisis au moins un tag pour valider."
-              : "Tu peux combiner plusieurs ambiances."}
+          {selectedMoods.length === 0
+            ? "Choisis au moins un tag pour valider."
+            : "Tu peux combiner plusieurs ambiances."}
         </p>
       </div>
     </form>
