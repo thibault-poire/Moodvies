@@ -12,8 +12,8 @@ Socle initial de l’application Moodvies. Aucune fonctionnalité de recommandat
 ## Démarrage
 
 ```bash
-npm install
-npm run dev
+pnpm install
+pnpm run dev
 ```
 
 L’application est disponible sur `http://localhost:3000`.
@@ -21,14 +21,14 @@ L’application est disponible sur `http://localhost:3000`.
 ## Vérifications
 
 ```bash
-npm run lint
-npm run typecheck
-npm run format:check
-npm run build
+pnpm run lint
+pnpm run typecheck
+pnpm run format:check
+pnpm run build
 ```
 
 Ou pour regrouper le lint, le typage et le contrôle du formatage :
 
 ```bash
-npm run check
+pnpm run check
 ```
